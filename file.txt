@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parminder ❤️ Bhavya</title>
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        color: white;
+        font-size: 2.4rem;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        position: relative;
+        width: 320px;
+        height: 220px;
+    }
+
+    button {
+        padding: 15px 32px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        position: absolute;
+    }
+
+    #yes {
+        background: #ff0033;
+        color: white;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 15px;
+    }
+
+    #no {
+        background: white;
+        color: #ff0033;
+        top: 20px;
+        left: 20px;
+    }
+
+    .share {
+        margin-top: 30px;
+        background: #25D366;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 16px;
+    }
+
+    /* Heart animation */
+    .heart {
+        position: fixed;
+        top: -10px;
+        color: red;
+        font-size: 24px;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Bhavya 💖<br>Will you be my Valentine?</h1>
+
+<div class="buttons">
+    <button id="yes" onclick="yesClicked()">YES 💕</button>
+    <button id="no">NO 🙃</button>
+</div>
+
+<a class="share" id="whatsapp" target="_blank">Share on WhatsApp 💚</a>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+    // NO button runs faster
+    const noBtn = document.getElementById("no");
+    let speed = 150;
+
+    noBtn.addEventListener("mouseover", () => {
+        noBtn.style.left = Math.random() * speed + "px";
+        noBtn.style.top = Math.random() * speed + "px";
+        speed += 50;
+    });
+
+    // YES clicked
+    function yesClicked() {
+        document.body.innerHTML = `
+            <h1 style="color:white;">She said YES 💍🥰</h1>
+            <img src="okay.gif" style="width:250px;border-radius:20px;">
+            <p style="color:white;font-size:22px;">
+                Bhavya ❤️ Parminder<br>
+                Best Valentine Ever 💖
+            </p>
+        `;
+        startHearts();
+    }
+
+    // Heart rain
+    function startHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 300);
+    }
+
+    // WhatsApp share
+    const msg = encodeURIComponent(
+        "Bhavya 💖\nParminder has something special for you 😍\n\nClick here 👉 " + window.location.href
+    );
+    document.getElementById("whatsapp").href =
+        "https://wa.me/?text=" + msg;
+</script>
+
+</body>
+</html>
